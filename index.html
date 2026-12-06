@@ -286,6 +286,85 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .timebox b{font-family:var(--display);font-variant-numeric:tabular-nums}
 .timebox .tsub{display:flex;gap:12px;font-size:.82rem;color:var(--muted);white-space:nowrap}
 .timebox .tsub b{color:var(--ink)}
+/* ===== 今日任務 ===== */
+.streakbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;background:var(--soft);border-radius:18px;padding:12px 16px}
+.streakbar .sn{text-align:center;min-width:84px}
+.streakbar .sn b{display:block;font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.streakbar .sn span{font-size:.78rem;color:var(--muted)}
+.wkdots{display:flex;gap:6px;flex-wrap:wrap}
+.wd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;color:var(--muted)}
+.wd i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--card);border:2px dashed var(--line);font-size:.85rem}
+.wd.full i{background:var(--good);border:2px solid var(--good);color:#fff}
+.wd.rest i{background:#E4F1FF;border:2px solid #9FC8F5;color:#3E6FA8}
+.wd.miss i{background:var(--card);border:2px solid var(--line);color:var(--muted)}
+.wd.now i{border:3px solid var(--accent)}
+.wd.now b{color:var(--accent)}
+.tasks{display:grid;gap:12px;margin-top:14px}
+.tcard{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:14px 16px}
+.tcard .glyph{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.tcard.done{background:color-mix(in srgb,var(--good) 8%,var(--card));border-color:color-mix(in srgb,var(--good) 40%,var(--line));border-left-color:var(--good)}
+.tcard.done .glyph{background:var(--good)}
+.tbody{flex:1;min-width:0}
+.tbody h3{font-size:1.1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tbody h3 em{font-style:normal;font-size:.8rem;color:var(--gold);background:#FFF4D6;border-radius:99px;padding:1px 10px}
+.tbody .note{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.tbody .note.warn{color:var(--bad)}
+.tbody .lbtns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tbody a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.tsjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.tsj{text-align:left;background:color-mix(in srgb,var(--c) 10%,var(--card));border:2px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:14px;padding:8px 10px;display:grid;gap:4px}
+.tsj b{color:var(--c);font-family:var(--display)}
+.tsj small{color:var(--muted);font-variant-numeric:tabular-nums}
+.tsj .bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.tsj .bar i{display:block;height:100%;background:var(--c)}
+.tsj.ok{border-color:var(--good)}
+.pinrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pinrow .field{max-width:180px}
+.chest{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:14px;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:12px 16px}
+.chest h3{font-size:1.05rem}
+.chest .note{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.chest .cbox{flex:none;width:70px}
+.chest .cbox svg{display:block;width:100%}
+.chest .cbox.lockd{filter:grayscale(1);opacity:.5}
+.chest.ready{border:3px solid var(--sun);background:#FFF8DD;animation:pulse 1.4s ease-in-out infinite}
+.chest.ready .cbox{animation:wiggle 1.4s ease-in-out infinite}
+.chest.opened{border-style:solid;border-color:var(--sun)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,92,.6)}50%{box-shadow:0 0 0 10px rgba(255,212,92,0)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tier{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;text-align:center;display:grid;gap:2px}
+.tier .av{width:90px;margin:0 auto;filter:grayscale(.85);opacity:.6}
+.tier.own .av{filter:none;opacity:1}
+.tier.own{border-color:var(--good)}
+.tier small{color:var(--muted)}
+.ttbl{border-collapse:collapse;margin-top:6px}
+.ttbl th{text-align:left;padding:4px 10px 4px 0;white-space:nowrap;font-weight:700}
+.ttbl td{padding:4px 0;display:flex;gap:6px;flex-wrap:wrap}
+.tset{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:10px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{top:110%;transform:rotate(540deg) translateX(40px)}}
+@media (prefers-reduced-motion:reduce){.chest.ready,.chest.ready .cbox,.confetti i{animation:none}}
+
+.habs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.hab{text-align:left;display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.hab i{grid-row:span 2;width:30px;height:30px;border-radius:50%;border:2px dashed #9BD3B4;display:grid;place-items:center;font-style:normal;font-weight:800}
+.hab span{font-weight:700}
+.hab small{color:var(--muted);font-size:.75rem}
+.hab.p{border-color:var(--sun);background:#FFF8DD}
+.hab.p i{border:2px solid var(--sun);background:var(--sun)}
+.hab.d{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--card))}
+.hab.d i{border:2px solid var(--good);background:var(--good);color:#fff}
+.pbox{margin-top:14px;background:#FFF8DD;border:2px solid var(--sun);border-radius:18px;padding:14px 16px}
+.pbox h3{font-size:1.05rem}
+.pbox .note{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.pchecks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.pchecks label{display:flex;gap:6px;align-items:center;font-weight:700}
+.pchecks input{width:20px;height:20px;accent-color:var(--good)}
+.pbox .lbtns{margin-top:10px}
+textarea.field{font:inherit;width:100%;resize:vertical}
+.hab small+small{grid-column:2;color:var(--bad)}
+
 </style>
 
 <div class="wrap">
@@ -1267,6 +1346,7 @@ const GEAR = {
   antlers: {slot:'head', d:()=>mirror(thick('M80 62 C72 42 66 28 60 14 M68 34 L52 26 M64 22 L72 8','#C79A6B',5))},
   fuclip:  {slot:'head', d:()=>outlined(`<rect x="130" y="62" width="20" height="20" rx="3" fill="#F07A7A" transform="rotate(45 140 72)"/><circle cx="140" cy="72" r="4.5" fill="#FFE08A"/>`)},
   detective:{slot:'head', reward:true, d:()=>outlined(`<path d="M58 62 Q60 30 100 28 Q140 30 142 62Z" fill="#C8A47A"/><path d="M52 64 Q100 52 148 64 L144 72 Q100 62 56 72Z" fill="#B08A60"/>`)+`<path d="M60 52 Q100 44 140 52" stroke="#7A5A3C" stroke-width="6"/>`+[70,90,110,130].map(x=>`<path d="M${x} 34 L${x-6} 60" stroke="#B08A60" stroke-width="2"/>`).join('')},
+  halo:    {slot:'head', reward:true, d:()=>thick('M64 26 A36 10 0 1 0 136 26 A36 10 0 1 0 64 26','#FFE08A',6)+star(70,14,5,'#FFFFFF')+star(134,16,4,'#FFFFFF')},
   gradcap: {slot:'head', reward:true, d:()=>outlined(`<path d="M66 60 Q66 44 100 42 Q134 44 134 60Z" fill="#4E5566"/><path d="M100 18 L156 38 L100 58 L44 38Z" fill="#5E6678"/>`)+`<path d="M150 40 L150 62" stroke="#FFE08A" stroke-width="3"/><circle cx="150" cy="66" r="5" fill="#FFE08A" ${ol(OL,1.6)}/>`},
   // 臉上
   shades:  {slot:'face', d:()=>outlined(`<rect x="62" y="108" width="34" height="22" rx="9" fill="#4E4658"/><rect x="104" y="108" width="34" height="22" rx="9" fill="#4E4658"/>`)+`<path d="M96 116 Q100 112 104 116" stroke="${OL}" stroke-width="3" fill="none"/><path d="M68 114 L78 114 M110 114 L120 114" stroke="#FFB3D4" stroke-width="2.6" stroke-linecap="round"/>`},
@@ -1282,6 +1362,7 @@ const GEAR = {
   // 背後
   bag:     {slot:'back', d:()=>outlined(`<rect x="136" y="128" width="40" height="50" rx="12" fill="#FFD08A"/><rect x="144" y="148" width="24" height="14" rx="5" fill="#F5BC6A"/>`),f:()=>thick('M60 132 Q63 160 64 194 M140 132 Q137 160 136 194','#E8A85A',4)},
   cape:    {slot:'back', d:()=>outlined(`<path d="M54 124 C38 168 40 200 48 212 L152 212 C160 200 162 168 146 124Z" fill="#B7A6E6"/>`),f:()=>outlined(`<circle cx="64" cy="146" r="5" fill="#FFE08A"/><circle cx="136" cy="146" r="5" fill="#FFE08A"/>`)},
+  goldcape:{slot:'back', reward:true, d:()=>outlined(`<path d="M50 124 C28 172 32 206 42 218 L158 218 C168 206 172 172 150 124Z" fill="#FFD45C"/>`)+star(66,196,7,'#FFFFFF',OL)+star(134,196,7,'#FFFFFF',OL)+star(100,206,9,'#FFFFFF',OL),f:()=>outlined(`<circle cx="64" cy="146" r="6" fill="#E8408E"/><circle cx="136" cy="146" r="6" fill="#E8408E"/>`)},
   herocape:{slot:'back', reward:true, d:()=>outlined(`<path d="M52 124 C30 170 34 204 44 216 L156 216 C166 204 170 170 148 124Z" fill="#F06A6A"/>`)+star(150,196,8,'#FFE08A',OL),f:()=>outlined(`<circle cx="64" cy="146" r="6" fill="#FFE08A"/><circle cx="136" cy="146" r="6" fill="#FFE08A"/>`)},
   rocket:  {slot:'back', d:()=>mirror(outlined(`<rect x="24" y="112" width="24" height="60" rx="12" fill="#EEF2F6"/><path d="M26 172 L36 198 L46 172Z" fill="#FFB27A"/><rect x="24" y="130" width="24" height="7" fill="#F48A8A"/>`))},
   vampcape:{slot:'back', d:()=>outlined(`<path d="M44 120 C28 168 34 202 42 214 L158 214 C166 202 172 168 156 120 L146 110 L100 132 L54 110Z" fill="#5A4A6E"/>`)+`<path d="M58 128 C48 168 52 198 58 208 L142 208 C148 198 152 168 142 128 L100 146Z" fill="#F07A7A"/>`},
@@ -1302,6 +1383,7 @@ const GEAR = {
   candycane:{slot:'hand', h:()=>thick('M2 14 L2 -34 Q2 -48 14 -48 Q26 -48 26 -36','#FFFFFF',7)+`<path d="M2 14 L2 -34 Q2 -48 14 -48 Q26 -48 26 -36" stroke="#F07A7A" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="5 6"/>`},
   lantern: {slot:'hand', h:()=>`<path d="M0 0 L0 -6" stroke="${OL}" stroke-width="3"/>`+outlined(`<ellipse cx="2" cy="18" rx="17" ry="15" fill="#F07A7A"/><rect x="-8" y="1" width="20" height="5" rx="2" fill="#FFE08A"/><rect x="-8" y="30" width="20" height="5" rx="2" fill="#FFE08A"/>`)},
   redenv:  {slot:'hand', h:()=>outlined(`<rect x="-8" y="-20" width="24" height="32" rx="3" fill="#F07A7A" transform="rotate(12)"/><circle cx="6" cy="-3" r="6" fill="#FFE08A" transform="rotate(12)"/>`)},
+  icecream:{slot:'hand', reward:true, h:()=>outlined(`<path d="M-9 -14 L9 -14 L0 14Z" fill="#E8B878"/><circle cx="0" cy="-22" r="11" fill="#FFB3C8"/><circle cx="0" cy="-38" r="9" fill="#B8E6C8"/>`)+`<path d="M-5 -6 L5 -6 M-3 2 L3 2" stroke="#C9925A" stroke-width="1.6"/><circle cx="4" cy="-49" r="4" fill="#E5484D" stroke="${OL}" stroke-width="1.6"/>`},
   trophy:  {slot:'hand', reward:true, h:()=>outlined(`<path d="M-10 -40 L18 -40 L16 -22 Q4 -12 -8 -22Z" fill="#FFE08A"/><path d="M-10 -36 Q-22 -36 -18 -26 Q-14 -22 -8 -24 M18 -36 Q30 -36 26 -26 Q22 -22 16 -24" fill="none"/><rect x="0" y="-16" width="8" height="10" fill="#FFE08A"/><rect x="-8" y="-6" width="24" height="8" rx="2" fill="#C99B5A"/>`)+star(4,-32,5,'#FFFFFF')},
   book:    {slot:'hand', reward:true, h:()=>outlined(`<rect x="-14" y="-26" width="30" height="36" rx="3" fill="#9FC8F5"/><rect x="-10" y="-26" width="4" height="36" fill="#7FB0EA"/>`)+`<path d="M0 -14 L10 -14 M0 -6 L10 -6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>`},
   brush:   {slot:'hand', reward:true, h:()=>thick('M-4 10 L12 -34','#C79A6B',4)+outlined(`<path d="M10 -32 Q18 -46 16 -56 Q8 -46 8 -34Z" fill="#4E4658"/>`)},
@@ -1314,6 +1396,7 @@ const BGS={
   room:  {name:'練習室', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#F4EEFC"/>${[10,62,114,166].map(x=>`<rect x="${x}" y="18" width="46" height="150" rx="4" fill="#FCFAFF" stroke="#DCD2EE" stroke-width="2"/>`).join('')}<path d="M-10 120 L210 120" stroke="#C9BCE3" stroke-width="4"/><rect x="-10" y="186" width="220" height="44" fill="#EAD3B5"/>`},
   neon:  {name:'霓虹舞台', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#E8E2FF"/>${[[30,'#FF9EC4'],[100,'#9FE0FF'],[170,'#C9B4FF']].map(([x,c])=>`<path d="M${x} 0 L${x-46} 230 L${x+46} 230Z" fill="${c}" opacity=".35"/>`).join('')}<rect x="-10" y="192" width="220" height="38" fill="#D3C8F5"/><path d="M-10 192 L210 192" stroke="#FF9EC4" stroke-width="3"/>`},
   award: {name:'頒獎典禮', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#FFD9E2"/>${[-4,22,48,152,178,204].map(x=>`<path d="M${x} 0 Q${x+6} 90 ${x} 188" stroke="#F7B8C8" stroke-width="5" fill="none"/>`).join('')}<path d="M-10 0 Q100 36 210 0 L210 16 Q100 52 -10 16Z" fill="#FFE08A"/><rect x="-10" y="188" width="220" height="42" fill="#F4A9BC"/>`},
+  rainbow:{name:'彩虹天空', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#E3F3FF"/>${['#FF9EB5','#FFCB7A','#FFF08A','#A8E6A0','#9FD3FF','#C9B4FF'].map((c,i)=>`<path d="M${-30+i*10} 200 A${130-i*10} ${130-i*10} 0 0 1 ${230-i*10} 200" stroke="${c}" stroke-width="10" fill="none"/>`).join('')}<ellipse cx="18" cy="196" rx="34" ry="16" fill="#FFFFFF"/><ellipse cx="182" cy="196" rx="34" ry="16" fill="#FFFFFF"/><path d="M-10 200 Q100 186 210 200 L210 230 L-10 230Z" fill="#C8EBC0"/>`},
   spooky:{name:'萬聖夜', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#D9CDF2"/><circle cx="160" cy="44" r="22" fill="#FFF6D6"/><path d="M-10 200 Q40 188 100 196 T210 192 L210 230 L-10 230Z" fill="#B9A9DE"/>${PUMPKIN(18,198,13,true)}${PUMPKIN(186,202,10,true)}`},
   snow:  {name:'雪夜', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#DDEFFF"/><path d="M-10 196 Q60 184 120 194 T210 188 L210 230 L-10 230Z" fill="#FFFFFF"/><path d="M180 116 L156 182 L204 182Z" fill="#A8DDB8"/>${star(180,112,7,'#FFE08A')}${[[20,30],[60,60],[100,20],[140,50],[30,110],[120,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#FFFFFF"/>`).join('')}`},
   cny:   {name:'新春', d:()=>`<rect x="-10" y="0" width="220" height="230" fill="#FFE1D6"/><rect x="-10" y="188" width="220" height="42" fill="#F7B7A3"/>${[20,180].map(x=>`<path d="M${x} 0 L${x} 22" stroke="${OL}" stroke-width="2"/><ellipse cx="${x}" cy="38" rx="16" ry="14" fill="#F07A7A"/>`).join('')}`},
@@ -1391,17 +1474,20 @@ const SUBJECTS = {
   life:   {name:'生活', glyph:'生', c:'#8A63D2'},
   science:{name:'自然', glyph:'自', c:'#2E9468'},
   social: {name:'社會', glyph:'社', c:'#D08A1C'},
+  english:{name:'英語', glyph:'英', c:'#E06C2E'},
 };
 // 依學校版本表：每個年級要上的科目和版本
 const GRADES = {
-  1:{label:'一年級', ver:{chinese:'康軒',math:'翰林',life:'康軒'}},
-  2:{label:'二年級', ver:{chinese:'康軒',math:'翰林',life:'康軒'}},
   3:{label:'三年級', ver:{chinese:'翰林',math:'翰林',social:'康軒',science:'康軒'}},
   4:{label:'四年級', ver:{chinese:'康軒',math:'翰林',social:'康軒',science:'康軒'}},
   5:{label:'五年級', ver:{chinese:'南一',math:'康軒',social:'南一',science:'康軒'}},
   6:{label:'六年級', ver:{chinese:'南一',math:'康軒',social:'翰林',science:'康軒'}},
+  // 國中：版本等拿到課本再填
+  7:{label:'國一', ver:{chinese:'',english:'',math:'',science:'',social:''}},
+  8:{label:'國二', ver:{chinese:'',english:'',math:'',science:'',social:''}},
+  9:{label:'國三', ver:{chinese:'',english:'',math:'',science:'',social:''}},
 };
-const NUM=['','一','二','三','四','五','六'];
+const NUM=['','一','二','三','四','五','六','國一','國二','國三'];
 function defaultSem(d=new Date()){ const m=d.getMonth()+1; return (m>=8||m===1)?'上':'下'; }
 const termOf=k=>k.grade+k.sem;                       // 例如 "3上"
 const termLabel=k=>NUM[k.grade]+k.sem;               // 例如 "三上"
@@ -1461,6 +1547,9 @@ const ITEMS=[
   {id:'herocape',name:'超人披風',slot:'back',reward:true},{id:'book',name:'故事書',slot:'hand',reward:true},
   {id:'roundglass',name:'學霸眼鏡',slot:'face',reward:true},{id:'brush',name:'毛筆',slot:'hand',reward:true},
   {id:'magnet',name:'科學磁鐵',slot:'hand',reward:true},
+  // 每日任務連續完成獎勵
+  {id:'icecream',name:'冰淇淋',slot:'hand',reward:true,task:3},{id:'rainbow',name:'彩虹天空',slot:'bg',reward:true,task:7},
+  {id:'halo',name:'天使光環',slot:'head',reward:true,task:14},{id:'goldcape',name:'金色披風',slot:'back',reward:true,task:30},
 ];
 const isBg=id=>!!BGS[id];
 const MEDALS=[
@@ -1523,7 +1612,7 @@ const wingsUnlocked=(k,w)=>FREE_WINGS.includes(w)||k.wingsOwned.includes(w);
 const KEY='practice-camp-v5', CFG_KEY='practice-camp-cloud';
 function newKid(name,grade,sem){
   return {id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name, grade, sem, coins:0, xp:0, days:[],
-    correct:{chinese:0,math:0,science:0,social:0,life:0}, rounds:{chinese:0,math:0,science:0,social:0,life:0},
+    correct:{chinese:0,math:0,science:0,social:0,life:0,english:0}, rounds:{chinese:0,math:0,science:0,social:0,life:0,english:0},
     perfects:0, seconds:0, daySec:{}, medals:[], mastered:[], missed:[], wrong:{}, stats:{trap:0,deep:0,fixed:0,ext:0,gift:0}, perf:{}, gifted:[],
     animal:'cat', fur:'orange', wings:'none', animals:[], wingsOwned:[], owned:FREE_ITEMS.slice(),
     wear:{head:'starclip',face:null,neck:null,body:'tee',back:null,hand:null,bg:'meadow'}, setup:false, updated:0};
@@ -1536,7 +1625,7 @@ function fixKid(k){
   out.owned=[...new Set([...(k.owned||[]),...FREE_ITEMS])].filter(id=>ITEMS.some(i=>i.id===id));
   out.wrong=Object.assign({},k.wrong||{}); (out.missed||[]).forEach(id=>{ if(!out.wrong[id]) out.wrong[id]={n:1,first:'',last:'',fixed:null,rv:0}; });
   if(!ANIMALS[out.animal]) { out.animal='cat'; out.fur='orange'; }
-  return out;
+  return fixTasks(out);
 }
 let DB={kids:[], current:null};
 try{
@@ -1601,7 +1690,7 @@ function poke(el){ if(!el) return; el.classList.remove('bounce','idle'); void el
 document.addEventListener('click',e=>{ const a=e.target.closest('.av'); if(a && !a.closest('button')) poke(a); });
 
 /* ================= 共用 ================= */
-let tab = !S ? 'who' : (S.setup ? 'learn' : 'setup'), quiz=null, tick=null, newGrade=3, newSem=defaultSem(), parentOpen=false;
+let tab = !S ? 'who' : (S.setup ? 'today' : 'setup'), quiz=null, tick=null, newGrade=3, newSem=defaultSem(), parentOpen=false;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,3000); }
 function grant(r){
   if(!r) return;
@@ -1651,7 +1740,7 @@ function renderTabs(){
   const nav=$('#tabs');
   if(!S || ['who','setup','profile'].includes(tab)){ nav.hidden=true; return; }
   nav.hidden=false;
-  const t=[['learn','練習場'],['review','錯題本'],['look','造型室'],['shop','商店'],['medals','勳章牆']];
+  const t=[['today','今日任務'],['learn','練習場'],['review','錯題本'],['look','造型室'],['shop','商店'],['medals','勳章牆']];
   nav.innerHTML=t.map(([k,n])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab===k}">${n}</button>`).join('');
   nav.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ if(quiz && b.dataset.tab!=='learn') stopQuiz(); if(quiz&&quiz.done) quiz=null; tab=b.dataset.tab; render(); });
 }
@@ -1663,6 +1752,7 @@ function render(){
   if(tab==='who' || !S) return parentOpen?renderParent(p):renderWho(p);
   if(tab==='setup') return renderLook(p,true);
   if(tab==='profile') return renderProfile(p);
+  if(tab==='today') return renderToday(p);
   if(tab==='learn') return quiz?renderQuiz(p):renderLearn(p);
   if(tab==='review') return renderReview(p);
   if(tab==='look') return renderLook(p,false);
@@ -1670,7 +1760,7 @@ function render(){
   if(tab==='medals') return renderMedals(p);
 }
 function gradePicker(g,s){
-  return `<div class="optrow"><h4>年級</h4><div class="swatches">${[1,2,3,4,5,6].map(n=>`<button type="button" class="choice" data-grade="${n}" aria-pressed="${n===g}">${GRADES[n].label}</button>`).join('')}</div></div>
+  return `<div class="optrow"><h4>年級</h4><div class="swatches">${[3,4,5,6,7,8,9].map(n=>`<button type="button" class="choice" data-grade="${n}" aria-pressed="${n===g}">${GRADES[n].label}</button>`).join('')}</div></div>
   <div class="optrow"><h4>學期</h4><div class="swatches">${['上','下'].map(x=>`<button type="button" class="choice" data-sem="${x}" aria-pressed="${x===s}">${x}學期</button>`).join('')}</div></div>`;
 }
 function renderWho(p){
@@ -1679,7 +1769,7 @@ function renderWho(p){
   <div class="section-t">新增營員</div>
   <form id="addKid"><div class="addkid"><input id="kidName" maxlength="10" placeholder="小朋友的名字" aria-label="小朋友的名字"></div>${gradePicker(newGrade,newSem)}<button class="btn hot" type="submit">建立</button></form>
   <div class="actions"><button class="btn ghost" id="openParent">家長設定</button></div>`;
-  p.querySelectorAll('.kid').forEach(b=>b.onclick=()=>{ DB.current=b.dataset.k; S=DB.kids.find(k=>k.id===DB.current); saveLocal(); tab=S.setup?'learn':'setup'; render(); });
+  p.querySelectorAll('.kid').forEach(b=>b.onclick=()=>{ DB.current=b.dataset.k; S=DB.kids.find(k=>k.id===DB.current); saveLocal(); tab=S.setup?'today':'setup'; render(); });
   p.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{ newGrade=+b.dataset.grade; p.querySelectorAll('[data-grade]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   p.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{ newSem=b.dataset.sem; p.querySelectorAll('[data-sem]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   $('#addKid').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#kidName').value.trim(); if(!n){ $('#kidName').focus(); toast('請先輸入名字'); return; }
@@ -1714,7 +1804,9 @@ function renderParent(p){
     <div class="actions" style="justify-content:flex-start"><button class="btn hot">儲存並連線</button><button type="button" class="btn ghost" id="cfgOff">改回只存在這台平板</button></div>
   </form>
   <p class="sub" id="cfgMsg">${esc(cloud.msg||'')}</p>
+  ${taskSettingsHTML()}
   <div class="actions"><button class="btn ghost" id="back">返回</button></div>`;
+  bindTaskSettings(p);
   $('#cfg').onsubmit=async e=>{ e.preventDefault(); const url=$('#cfgUrl').value.trim()||DEFAULT_URL, key=normKey($('#cfgKey').value); if(!key){ toast('請輸入家庭密碼'); return; }
     $('#cfgMsg').textContent='確認密碼中……';
     const r=await checkKey(key,url);
@@ -1775,9 +1867,9 @@ function renderLook(p,first){
 function renderLearn(p){
   const G=GRADES[S.grade];
   const cards=subjectsOf(S).map(k=>{ const s=SUBJECTS[k], bank=bankOf(S,k), total=bank.length;
-    if(!total) return `<div class="subj empty-subj" style="--c:${s.c}"><span class="glyph">${s.glyph}</span><span><h3>${s.name}</h3><p class="ver">${G.ver[k]}版・${termLabel(S)}</p><p>等待上傳課本資料</p></span></div>`;
+    if(!total) return `<div class="subj empty-subj" style="--c:${s.c}"><span class="glyph">${s.glyph}</span><span><h3>${s.name}</h3><p class="ver">${G.ver[k]?G.ver[k]+"版・":""}${termLabel(S)}</p><p>等待上傳課本資料</p></span></div>`;
     const got=bank.filter(q=>S.mastered.includes(qid(k,q))).length;
-    return `<button class="subj" data-s="${k}" style="--c:${s.c}"><span class="glyph">${s.glyph}</span><span><h3>${s.name}</h3><p class="ver">${G.ver[k]}版・${termLabel(S)}・${lessonsOf(S,k).length} 課</p><div class="bar"><i style="width:${got/total*100}%"></i></div><p>已學會 ${got} / ${total} 題・各課混合出題</p></span></button>`; }).join('');
+    return `<button class="subj" data-s="${k}" style="--c:${s.c}"><span class="glyph">${s.glyph}</span><span><h3>${s.name}</h3><p class="ver">${G.ver[k]?G.ver[k]+"版・":""}${termLabel(S)}・${lessonsOf(S,k).length} 課</p><div class="bar"><i style="width:${got/total*100}%"></i></div><p>已學會 ${got} / ${total} 題・各課混合出題</p></span></button>`; }).join('');
   p.innerHTML=`<h2>${esc(S.name)}，今天想練習哪一課？</h2>
   <p class="sub">每一課先做「基本練習」，基本題學會 70% 就能開啟「延伸挑戰」。延伸題也學會、而且最近答得又快又正確，就能開啟「資優挑戰」，獎勵最多。第一次答對才拿得到完整的經驗值。</p>
   ${examHTML()}
@@ -1893,6 +1985,7 @@ function commit(ok, chosenText, rightText){
     S.missed=S.missed.filter(x=>x!==id);
   } else { trackWrong(q,id,false); if(!S.missed.includes(id)) S.missed.push(id); S.mastered=S.mastered.filter(x=>x!==id); }
   logAnswer(q,chosenText,rightText,ok);
+  countTask(q.subj);
   if(q.l && !q.gift){ const pk=q.subj+'|'+q.l, sec=Math.max(1,Math.round((Date.now()-(quiz.t0||Date.now()))/1000));
     S.perf=S.perf||{}; const arr=(S.perf[pk]=(S.perf[pk]||[]).concat([[ok?1:0,Math.min(sec,600),timeLimit(q,q.subj)]]).slice(-20));
     const gs=giftStatus(S,q.subj,q.l); S.gifted=S.gifted||[];
@@ -1909,9 +2002,10 @@ function renderResult(p){
   p.innerHTML=`<div class="result">${av(charSVG(S),'bounce')}<h2>${right===n?'全部答對，太厲害了！':right>=n/2?'做得很好！':'有進步空間，再試一次吧！'}</h2><div class="big">${quiz.exam?Math.round(right/n*100)+' 分':right+' / '+n}</div>
   ${quiz.exam?`<p class="sub">${quiz.exam}模擬考：答對 ${right} / ${n} 題。${weak.length?'要再加強：'+weak.join('、')+'。答錯的題目已經放進錯題本。':'全部答對，準備得很好！'}</p>`:''}
   <p class="sub">這回合練習了 ${fmtDur(quiz.sec||0)}，拿到 ${quiz.earned} 金幣、${quiz.xp} 經驗值${right===n&&n>=5?'（含全對加碼）':''}。今天累積練習 ${fmtDur(secSince(S,1))}。</p>
-  <div class="actions" style="justify-content:center"><button class="btn hot" id="again">${quiz.review?'回錯題本':'再玩一回合'}</button><button class="btn ghost" id="home">回練習場</button><button class="btn ghost" id="toShop">去商店看看</button></div></div>`;
+  ${taskLine()}
+  <div class="actions" style="justify-content:center"><button class="btn ghost" id="toToday">回今日任務</button><button class="btn hot" id="again">${quiz.review?'回錯題本':'再玩一回合'}</button><button class="btn ghost" id="home">回練習場</button><button class="btn ghost" id="toShop">去商店看看</button></div></div>`;
   const s=quiz.subj, ls=quiz.lesson, md=quiz.mode, ex=quiz.examObj;
-  const rv=quiz.review; $('#again').onclick=()=>rv?(quiz=null,tab='review',render()):ex?startExam(ex):startQuiz(s,null,ls,md); $('#home').onclick=()=>{quiz=null; render();}; $('#toShop').onclick=()=>{quiz=null; tab='shop'; render();};
+  const rv=quiz.review; $('#again').onclick=()=>rv?(quiz=null,tab='review',render()):ex?startExam(ex):startQuiz(s,null,ls,md); $('#home').onclick=()=>{quiz=null; render();}; $('#toShop').onclick=()=>{quiz=null; tab='shop'; render();}; $('#toToday').onclick=()=>{quiz=null; tab='today'; render();};
 }
 /* ---- 錯題本：答錯過的題目永久留紀錄，訂正後還要隔天再複習 ---- */
 const REVIEW_GAP=2, REVIEW_DONE=2;     // 訂正後隔 2 天要複習；隔天以後再答對 2 次＝已熟練
@@ -2012,6 +2106,7 @@ function itemCard(it,mode){
   const tag=it.season?`<span class="season">${SEASONS[it.season].name}限定</span>`:it.reward?`<span class="season reward">成就獎勵</span>`:'';
   let btn='', note='';
   if(mode==='closet'){ btn=`<button class="btn ${on?'ghost':'hot'}" data-wear="${it.id}">${on?(it.slot==='bg'?'使用中':'脫下'):(it.slot==='bg'?'使用':'穿上')}</button>`; note=it.price===0?'免費':it.reward?'用成就換來的':'用努力換來的'; }
+  else if(it.task){ note=`每日任務連續完成 ${it.task} 天才能得到`; btn=owned?`<button class="btn ghost" data-wear="${it.id}">已擁有・${on?'使用中':'穿上'}</button>`:`<span class="lock">到「今日任務」連續完成 ${it.task} 天</span>`; }
   else if(it.reward){ const m=MEDALS.find(x=>x.reward&&(x.reward.item===it.id||x.reward.item2===it.id)); note='破成就「'+m.name+'」才能得到'; btn=owned?`<button class="btn ghost" data-wear="${it.id}">已擁有・${on?'使用中':'穿上'}</button>`:`<span class="lock">${m.desc}</span>`; }
   else { const c=canBuy(it);
     note=it.season?(seasonOpen(it.season)?'節日期間限定販售':'節日還沒到'):it.medal?'需要勳章：'+MEDALS.find(m=>m.id===it.medal).name:it.medalCount?`需要 ${it.medalCount} 枚勳章`:it.rank?`需要等級「${LEVELS[it.rank].name}」`:'只要金幣就能換';
@@ -2032,7 +2127,8 @@ function renderShop(p){
   ${seasonal}
   <div class="section-t">金幣就能換</div><div class="grid">${all.filter(i=>!i.season&&!i.medal&&!i.medalCount&&!i.rank).map(it=>itemCard(it,'shop')).join('')}</div>
   <div class="section-t">勳章、等級限定</div><div class="grid">${all.filter(i=>!i.season&&(i.medal||i.medalCount||i.rank)).map(it=>itemCard(it,'shop')).join('')}</div>
-  <div class="section-t">成就特殊道具（買不到，只能破成就）</div><div class="grid">${ITEMS.filter(i=>i.reward).map(it=>itemCard(it,'shop')).join('')}</div>`;
+  <div class="section-t">成就特殊道具（買不到，只能破成就）</div><div class="grid">${ITEMS.filter(i=>i.reward&&!i.task).map(it=>itemCard(it,'shop')).join('')}</div>
+  <div class="section-t">每日任務連續獎勵（買不到，只能每天完成任務）</div><div class="grid">${ITEMS.filter(i=>i.task).map(it=>itemCard(it,'shop')).join('')}</div>`;
   bindItems(p);
 }
 function renderMedals(p){
@@ -2040,6 +2136,224 @@ function renderMedals(p){
   <div class="medals">${MEDALS.filter(m=>m.id==='life'?subjectsOf(S).includes('life')||S.medals.includes('life'):true).map(m=>`<div class="medal ${S.medals.includes(m.id)?'':'off'}"><span class="m">${m.short}</span><div><h4>${m.name}</h4><p>${m.desc}</p>${m.reward?`<p class="rw">獎勵：${rewardText(m.reward)}</p>`:''}</div></div>`).join('')}</div>
   <div class="section-t">偶像等級</div>
   <div class="levels">${LEVELS.map((lv,i)=>`<div class="lvrow ${i<=levelOf(S)?'done':''}"><b>${lv.name}</b><span>${Object.keys(lv.req).length?Object.entries(lv.req).map(([key,v])=>REQ_LABEL[key](v)).join('・'):'起點'}</span></div>`).join('')}</div>`;
+}
+
+/* ================= 今日任務：每天 3 項（課程題目、生活習慣、語言學習） ================= */
+const TASK_QUOTA=10, TASK_COIN=10, CHEST_MIN=30, CHEST_MAX=60, TASK_KEEP=400;
+const WD_NAME=['日','一','二','三','四','五','六'], WD_ORDER=[1,2,3,4,5,6,0];
+// 連續完成天數獎勵（只能靠每日任務拿到）
+const TASK_TIERS=[{n:3,id:'icecream'},{n:7,id:'rainbow'},{n:14,id:'halo'},{n:30,id:'goldcape'}];
+// 線上課程進度（由「線上課程進度-Ning」試算表產生；要改進度請改這裡或請 Claude 重新產生）
+const ONLINE_PLAN={"Ning":[{"id": "o1", "d": "2026-12-07", "c": "韓文", "u": "8-2 發音訓練 下集（看完剩下的部分）", "m": 23}, {"id": "o2", "d": "2026-12-08", "c": "英文文法", "u": "2-2 連綴動詞", "m": 0}, {"id": "o3", "d": "2026-12-09", "c": "韓文", "u": "09 什麼是終聲 ＋ 10 終聲ㄴㅁㅇ", "m": 20}, {"id": "o4", "d": "2026-12-10", "c": "英文文法", "u": "2-3 感官動詞 see/watch/look at", "m": 0}, {"id": "o5", "d": "2026-12-11", "c": "韓文", "u": "11 終聲ㄹ", "m": 7}, {"id": "o6", "d": "2026-12-12", "c": "數學影片", "u": "圓周長與扇形周長(1)（看完剩下的部分）", "m": 30}, {"id": "o7", "d": "2026-12-13", "c": "數學影片", "u": "圓周長與扇形周長(2)", "m": 34}, {"id": "o8", "d": "2026-12-14", "c": "韓文", "u": "12 終聲ㄱㅂㄷ", "m": 13}, {"id": "o9", "d": "2026-12-15", "c": "英文文法", "u": "2-4 使役動詞", "m": 0}, {"id": "o10", "d": "2026-12-16", "c": "韓文", "u": "13 雙子音終聲 ＋ 14 發音隨堂測驗", "m": 11}, {"id": "o11", "d": "2026-12-17", "c": "英文文法", "u": "2-5 花費動詞", "m": 0}, {"id": "o12", "d": "2026-12-18", "c": "韓文", "u": "15 必學發音規則", "m": 19}, {"id": "o13", "d": "2026-12-19", "c": "數學影片", "u": "圓面積與扇形面積(1)", "m": 50}, {"id": "o14", "d": "2026-12-20", "c": "數學影片", "u": "圓面積與扇形面積(2)", "m": 12}, {"id": "o15", "d": "2026-12-21", "c": "韓文", "u": "16 學完發音如何造句 ＋ 17 您好，我是娃娃", "m": 30}, {"id": "o16", "d": "2026-12-22", "c": "英文文法", "u": "2-6 情緒動詞", "m": 0}, {"id": "o17", "d": "2026-12-23", "c": "韓文", "u": "18 辣炒年糕多少錢", "m": 26}, {"id": "o18", "d": "2026-12-24", "c": "英文文法", "u": "2-7 綜合練習", "m": 0}, {"id": "o19", "d": "2026-12-25", "c": "韓文", "u": "19 我在網咖玩遊戲", "m": 34}, {"id": "o20", "d": "2026-12-26", "c": "數學影片", "u": "速率(1)", "m": 54}, {"id": "o21", "d": "2026-12-27", "c": "數學影片", "u": "速率(2)", "m": 23}, {"id": "o22", "d": "2026-12-28", "c": "韓文", "u": "20 咖啡廳在哪裡", "m": 25}, {"id": "o23", "d": "2026-12-29", "c": "英文文法", "u": "3-1 形容詞要放哪裡", "m": 0}, {"id": "o24", "d": "2026-12-30", "c": "韓文", "u": "21 這週末要去爬山", "m": 29}, {"id": "o25", "d": "2026-12-31", "c": "英文文法", "u": "3-2 什麼時候用副詞", "m": 0}, {"id": "o26", "d": "2027-01-02", "c": "數學影片", "u": "縮圖與比例尺(1)", "m": 26}, {"id": "o27", "d": "2027-01-03", "c": "數學影片", "u": "縮圖與比例尺(2)", "m": 36}, {"id": "o28", "d": "2027-01-04", "c": "韓文", "u": "22 我買了一件衣服", "m": 28}, {"id": "o29", "d": "2027-01-05", "c": "英文文法", "u": "3-3 可數和不可數名詞", "m": 0}, {"id": "o30", "d": "2027-01-06", "c": "韓文", "u": "23 吃飯後想喝咖啡", "m": 20}, {"id": "o31", "d": "2027-01-07", "c": "英文文法", "u": "3-4 many 和 much", "m": 0}, {"id": "o32", "d": "2027-01-08", "c": "韓文", "u": "24 為什麼韓文寫作重要 ＋ 25 寫一篇韓文日記", "m": 17}, {"id": "o33", "d": "2027-01-11", "c": "韓文", "u": "26 學完如何自學 ＋ 27 自學資料庫", "m": 12}, {"id": "o34", "d": "2027-01-12", "c": "英文文法", "u": "3-5 代名詞", "m": 0}, {"id": "o35", "d": "2027-01-13", "c": "韓文", "u": "19張有聲字母學習卡", "m": 20}, {"id": "o36", "d": "2027-01-14", "c": "英文文法", "u": "3-6 It 的所有用法", "m": 0}, {"id": "o37", "d": "2027-01-19", "c": "英文文法", "u": "3-7 介係詞", "m": 0}, {"id": "o38", "d": "2027-01-21", "c": "英文文法", "u": "3-8 連接詞", "m": 0}, {"id": "o39", "d": "2027-01-26", "c": "英文文法", "u": "3-9 綜合練習", "m": 0}, {"id": "o40", "d": "2027-01-28", "c": "英文文法", "u": "1-1 時態總整理①", "m": 0}, {"id": "o41", "d": "2027-02-02", "c": "英文文法", "u": "1-2 時態總整理②", "m": 0}, {"id": "o42", "d": "2027-02-04", "c": "英文文法", "u": "1-3 進階疑問句7W1H", "m": 0}, {"id": "o43", "d": "2027-02-16", "c": "英文文法", "u": "1-4 綜合練習", "m": 0}, {"id": "o44", "d": "2027-02-18", "c": "英文文法", "u": "2-1 附加問句", "m": 0}, {"id": "o45", "d": "2027-02-23", "c": "英文文法", "u": "2-2 分詞構句", "m": 0}, {"id": "o46", "d": "2027-02-25", "c": "英文文法", "u": "2-3 假設語氣①", "m": 0}, {"id": "o47", "d": "2027-03-02", "c": "英文文法", "u": "2-4 假設語氣②", "m": 0}, {"id": "o48", "d": "2027-03-04", "c": "英文文法", "u": "2-5 綜合練習", "m": 0}, {"id": "o49", "d": "2027-03-09", "c": "英文文法", "u": "3-1 名詞子句①", "m": 0}, {"id": "o50", "d": "2027-03-11", "c": "英文文法", "u": "3-2 名詞子句②", "m": 0}, {"id": "o51", "d": "2027-03-16", "c": "英文文法", "u": "3-3 should 的句型", "m": 0}, {"id": "o52", "d": "2027-03-18", "c": "英文文法", "u": "3-4 形容詞子句①", "m": 0}, {"id": "o53", "d": "2027-03-23", "c": "英文文法", "u": "3-5 形容詞子句②", "m": 0}, {"id": "o54", "d": "2027-03-25", "c": "英文文法", "u": "3-6 形容詞子句③", "m": 0}, {"id": "o55", "d": "2027-03-30", "c": "英文文法", "u": "3-7 副詞子句①", "m": 0}, {"id": "o56", "d": "2027-04-01", "c": "英文文法", "u": "3-8 副詞子句②", "m": 0}, {"id": "o57", "d": "2027-04-06", "c": "英文文法", "u": "3-9 綜合練習", "m": 0}, {"id": "o58", "d": "2027-04-08", "c": "英文文法", "u": "4-1 比較級", "m": 0}, {"id": "o59", "d": "2027-04-13", "c": "英文文法", "u": "4-2 最高級", "m": 0}, {"id": "o60", "d": "2027-04-15", "c": "英文文法", "u": "4-3 倒裝句", "m": 0}, {"id": "o61", "d": "2027-04-20", "c": "英文文法", "u": "4-4 附和句", "m": 0}, {"id": "o62", "d": "2027-04-22", "c": "英文文法", "u": "4-5 綜合練習", "m": 0}, {"id": "o63", "d": "2027-04-27", "c": "英文文法", "u": "5-1 V／Ving／toV 的差別", "m": 0}, {"id": "o64", "d": "2027-04-29", "c": "英文文法", "u": "5-2 Be／Being／Been 的差別", "m": 0}, {"id": "o65", "d": "2027-05-04", "c": "英文文法", "u": "6-1 總複習 題庫一", "m": 0}, {"id": "o66", "d": "2027-05-06", "c": "英文文法", "u": "6-2 總複習 題庫二", "m": 0}, {"id": "o67", "d": "2027-05-11", "c": "英文文法", "u": "6-3 總複習 題庫三", "m": 0}]};
+let pinOpen=false;
+const onlinePlanOf=k=>ONLINE_PLAN[k.name]||null;
+const OC_COLOR={'韓文':'#E8408E','英文文法':'#7B5CFF','數學影片':'#3E8FD6'};
+function defaultHabits(k){ return (k.grade>=5?['準時自己起床','整理好書包','先寫完功課再玩','十點前上床']:['自己起床刷牙','整理好書包','玩具自己收好','九點前上床']).map((n,i)=>({id:'h'+(i+1),name:n})); }
+
+function defaultPlan(k){ const p={}; [1,2,3,4,5].forEach(d=>p[d]=subjectsOf(k).slice()); p[0]=['any']; p[6]=['any']; return p; }
+function fixTasks(k){
+  const t=k.tasks&&typeof k.tasks==='object'?k.tasks:{};
+  k.tasks={plan:t.plan||defaultPlan(k), lang:t.lang||'語言學習 15 分鐘', habits:Array.isArray(t.habits)?t.habits:defaultHabits(k), online:Object.assign({},t.online||{}), log:Object.assign({},t.log||{})};
+  return k;
+}
+function taskDay(k,ds=today()){ const L=k.tasks.log; if(!L[ds]) L[ds]={q:{},got:{}}; L[ds].q=L[ds].q||{}; L[ds].got=L[ds].got||{}; L[ds].h=L[ds].h||{}; return L[ds]; }
+function pruneTasks(k){ const cut=new Date(); cut.setDate(cut.getDate()-TASK_KEEP); const c=today(cut); Object.keys(k.tasks.log).forEach(d=>{ if(d<c) delete k.tasks.log[d]; }); }
+function planFor(k,ds=today()){ const wd=new Date(ds+'T12:00:00').getDay(); const subs=subjectsOf(k);
+  // 還沒有題目的科目不列入（例如國中課本還沒上傳）
+  const has=subs.filter(s=>bankOf(k,s).length);
+  return (k.tasks.plan[wd]||[]).filter(s=>s==='any'?has.length>0:has.includes(s)); }
+function subjTask(k,ds=today()){
+  const plan=planFor(k,ds), q=(k.tasks.log[ds]||{}).q||{};
+  if(!plan.length) return {none:true, done:true, items:[]};
+  if(plan.includes('any')){ const has=subjectsOf(k).filter(s=>bankOf(k,s).length); const best=has.reduce((m,s)=>Math.max(m,q[s]||0),0); return {any:true, done:best>=TASK_QUOTA, best, items:has.map(s=>({s,n:Math.min(q[s]||0,TASK_QUOTA)}))}; }
+  const items=plan.map(s=>({s,n:Math.min(q[s]||0,TASK_QUOTA)}));
+  return {items, done:items.every(x=>x.n>=TASK_QUOTA)};
+}
+function habitTask(k,ds=today()){
+  const day=taskDay(k,ds), list=k.tasks.habits.map(h=>({...h, st:day.h[h.id]||''}));
+  return {list, done:list.every(h=>h.st==='d'), dn:list.filter(h=>h.st==='d').length};
+}
+function pendingItems(k,ds=today()){ const day=taskDay(k,ds), out=k.tasks.habits.filter(h=>day.h[h.id]==='p').map(h=>({kind:'h',id:h.id,name:h.name}));
+  const op=onlinePlanOf(k);
+  if(op) op.forEach(x=>{ if(k.tasks.online[x.id]==='p') out.push({kind:'on',id:x.id,name:`${x.c}：${x.u}`}); });
+  else if(day.lang==='p') out.push({kind:'lang',id:'lang',name:k.tasks.lang});
+  return out; }
+// 第 3 項：有線上課程進度的孩子，用當天排定的單元；沒有的用「語言學習」
+function langTask(k,ds=today()){
+  const op=onlinePlanOf(k);
+  if(!op){ const st=taskDay(k,ds).lang||''; return {plan:false, st, done:st==='d'}; }
+  const items=op.filter(x=>x.d===ds).map(x=>({...x, st:k.tasks.online[x.id]||''}));
+  const back=op.filter(x=>x.d<ds&&dayDiff(x.d,ds)<=14&&k.tasks.online[x.id]!=='d').map(x=>({...x, st:k.tasks.online[x.id]||''}));
+  return {plan:true, items, back, none:!items.length, done:items.every(x=>x.st==='d')};
+}
+function onlineProgress(k){ const op=onlinePlanOf(k)||[], out={};
+  op.forEach(x=>{ const o=out[x.c]=out[x.c]||{n:0,d:0,last:x.d}; o.n++; if(k.tasks.online[x.id]==='d') o.d++; if(x.d>o.last) o.last=x.d; }); return out; }
+function taskState(k,ds=today()){
+  const day=taskDay(k,ds), s=subjTask(k,ds), h=habitTask(k,ds), l=langTask(k,ds);
+  return {day, subj:s, habit:h, lang:l, done:{subj:s.done, habit:h.done, lang:l.done}};
+}
+const fullDay=(k,ds)=>{ const d=k.tasks.log[ds]; return !!(d&&d.all); };
+function weekStart(ds){ const d=new Date(ds+'T12:00:00'); const w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return today(d); }
+// 連續完成：每週（週一到週日）有 1 張休息卡，漏掉一天會自動用掉，連續紀錄不會斷
+function taskStreak(k){
+  const days=Object.keys(k.tasks.log).filter(d=>fullDay(k,d)).sort();
+  const rest=new Set(); if(!days.length) return {n:0,rest};
+  const first=days[0], used=new Set(), d=new Date();
+  if(!fullDay(k,today(d))) d.setDate(d.getDate()-1);
+  let n=0;
+  for(let i=0;i<TASK_KEEP;i++){ const ds=today(d); if(ds<first) break;
+    if(fullDay(k,ds)) n++;
+    else { const wk=weekStart(ds); if(used.has(wk)) break; used.add(wk); rest.add(ds); }
+    d.setDate(d.getDate()-1); }
+  // 最前面那幾天如果是休息卡，不算在連續紀錄裡
+  return {n,rest};
+}
+function nextTier(k){ const n=taskStreak(k).n; return TASK_TIERS.find(t=>!S.owned.includes(t.id)&&t.n>n)||null; }
+function settleTasks(silent){
+  if(!S) return;
+  const t=taskState(S), msgs=[]; let changed=false;
+  [['subj','課程題目'],['habit','生活習慣'],['lang',onlinePlanOf(S)?'線上課程':'語言學習']].forEach(([x,n])=>{ if(t.done[x]&&!t.day.got[x]){ t.day.got[x]=1; S.coins+=TASK_COIN; msgs.push(n); changed=true; } });
+  if(t.done.subj&&t.done.habit&&t.done.lang&&!t.day.all){ t.day.all=1; changed=true; }
+  if(changed){ pruneTasks(S); save(); }
+  if(msgs.length&&!silent) setTimeout(()=>toast(`今日任務完成：${msgs.join('、')}！+${TASK_COIN*msgs.length} 金幣${t.day.all&&!t.day.chest?'，寶箱可以開了！':''}`),300);
+  return changed;
+}
+function countTask(subj){ if(!S) return; const day=taskDay(S); day.q[subj]=(day.q[subj]||0)+1; settleTasks(); }
+function openChest(){
+  const day=taskDay(S); if(!day.all||day.chest) return;
+  const coins=CHEST_MIN+Math.floor(Math.random()*(CHEST_MAX-CHEST_MIN+1));
+  day.chest=coins; S.coins+=coins;
+  const n=taskStreak(S).n, got=[];
+  TASK_TIERS.forEach(t=>{ if(n>=t.n&&!S.owned.includes(t.id)){ S.owned.push(t.id); got.push(ITEMS.find(i=>i.id===t.id).name); } });
+  save(); render(); confetti();
+  toast(`寶箱開出 ${coins} 金幣！`+(got.length?` 連續 ${n} 天，得到「${got.join('、')}」！到造型室換上吧`:''));
+}
+function confetti(){
+  const box=document.createElement('div'); box.className='confetti'; box.setAttribute('aria-hidden','true');
+  const cs=['#E8408E','#7B5CFF','#FFD45C','#22A06B','#3E8FD6'];
+  box.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%cs.length]};animation-delay:${Math.random()*.4}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('');
+  document.body.appendChild(box); setTimeout(()=>box.remove(),2200);
+}
+async function checkParentPin(pin){
+  if(!cloudOn()) return null;
+  try{ const r=await fetch(CFG.url,{method:'POST',body:JSON.stringify({key:CFG.key,action:'habitOp',op:{type:'checkPin',pin,today:today()}})}); const j=await r.json(); return !!j.ok; }
+  catch(e){ return null; }
+}
+function weekDots(k){
+  const ws=weekStart(today()), {rest}=taskStreak(k), t=today(), d=new Date(ws+'T12:00:00');
+  return `<div class="wkdots" aria-label="這週每天的任務">${[0,1,2,3,4,5,6].map(i=>{ const ds=today(d); d.setDate(d.getDate()+1);
+    const st=fullDay(k,ds)?'full':rest.has(ds)?'rest':ds<t?'miss':ds===t?'now':'future';
+    const lab={full:'完成',rest:'休息卡',miss:'沒完成',now:'今天',future:''}[st];
+    return `<span class="wd ${st}" title="${md(ds)} ${lab}"><b>${WD_NAME[new Date(ds+'T12:00:00').getDay()]}</b><i>${st==='full'?'✓':st==='rest'?'Zz':st==='miss'?'·':''}</i></span>`; }).join('')}</div>`;
+}
+function taskLine(){
+  if(!S) return ''; const s=subjTask(S);
+  if(s.none) return '';
+  const parts=s.any?[`自選一科 ${Math.min(s.best,TASK_QUOTA)} / ${TASK_QUOTA}`]:s.items.map(x=>`${SUBJECTS[x.s].name} ${x.n} / ${TASK_QUOTA}`);
+  return `<p class="sub">今日任務・課程題目：${parts.join('、')}${s.done?'　✓ 完成':''}</p>`;
+}
+function renderToday(p){
+  settleTasks(true);
+  const t=taskState(S), {n:streakN}=taskStreak(S), nt=nextTier(S), doneN=['subj','habit','lang'].filter(x=>t.done[x]).length;
+  const dl=new Date(); const dateTxt=`${dl.getMonth()+1}/${dl.getDate()}（${WD_NAME[dl.getDay()]}）`;
+  const card=(done,glyph,color,title,body)=>`<div class="tcard ${done?'done':''}" style="--c:${color}"><span class="glyph">${done?'✓':glyph}</span><div class="tbody"><h3>${title}${done?`<em>+${TASK_COIN} 金幣</em>`:''}</h3>${body}</div></div>`;
+  // 1. 課程題目
+  const s=t.subj; let sBody;
+  if(s.none) sBody=`<p class="note">今天沒有指定科目，這項自動完成。</p>`;
+  else if(s.any) sBody=`<p class="note">今天自己選一科，答 ${TASK_QUOTA} 題就完成。</p><div class="tsjs">${s.items.map(x=>`<button class="tsj" data-go="${x.s}" style="--c:${SUBJECTS[x.s].c}"><b>${SUBJECTS[x.s].name}</b><span class="bar"><i style="width:${x.n/TASK_QUOTA*100}%"></i></span><small>${x.n} / ${TASK_QUOTA}</small></button>`).join('')}</div>`;
+  else sBody=`<p class="note">每一科答 ${TASK_QUOTA} 題（點下去開始，一回合 5 題）。</p><div class="tsjs">${s.items.map(x=>`<button class="tsj ${x.n>=TASK_QUOTA?'ok':''}" data-go="${x.s}" style="--c:${SUBJECTS[x.s].c}"><b>${SUBJECTS[x.s].name}${x.n>=TASK_QUOTA?' ✓':''}</b><span class="bar"><i style="width:${x.n/TASK_QUOTA*100}%"></i></span><small>${x.n} / ${TASK_QUOTA}</small></button>`).join('')}</div>`;
+  // 2. 生活習慣
+  const h=t.habit, pend=pendingItems(S);
+  const hBody=h.list.length?`<p class="note">${h.done?'今天的生活習慣全部做到了！':`每一項都做到才算完成（${h.dn} / ${h.list.length}）。做到了就點一下，再請爸爸媽媽確認。`}</p><div class="habs">${h.list.map(x=>`<button class="hab ${x.st}" data-hab="${x.id}" ${x.st==='d'?'disabled':''}><i>${x.st==='d'?'✓':x.st==='p'?'…':''}</i><span>${esc(x.name)}</span><small>${x.st==='d'?'爸媽確認了':x.st==='p'?'等爸媽確認（再點一下取消）':'做到了就點我'}</small></button>`).join('')}</div>`:`<p class="note">爸爸媽媽還沒設定生活習慣，這項自動完成。</p>`;
+  // 3. 語言學習
+  let lBody; const L=t.lang;
+  const onRow=x=>`<button class="hab ${x.st}" data-on="${x.id}" ${x.st==='d'?'disabled':''} style="--c:${OC_COLOR[x.c]||'#7B5CFF'}"><i>${x.st==='d'?'✓':x.st==='p'?'…':''}</i><span>${esc(x.c)}${x.m?`・${x.m} 分鐘`:''}</span><small>${esc(x.u)}${x.st==='p'?'（等爸媽確認）':''}</small>${x.d!==today()?`<small>原本排在 ${md(x.d)}</small>`:''}</button>`;
+  if(L.plan){
+    const prog=Object.entries(onlineProgress(S)).map(([c,o])=>`<span class="pill" style="background:color-mix(in srgb,${OC_COLOR[c]||'#7B5CFF'} 14%,var(--card));color:${OC_COLOR[c]||'#7B5CFF'}">${esc(c)} ${o.d} / ${o.n}</span>`).join(' ');
+    lBody=(L.none?`<p class="note">今天沒有排線上課程，這項自動完成。</p>`:`<p class="note">${L.done?'今天的線上課程都完成了！':'看完影片就點一下，再請爸爸媽媽確認。'}</p><div class="habs">${L.items.map(onRow).join('')}</div>`)
+      +(L.back.length?`<p class="note" style="margin-top:12px">還沒完成的進度（有空再補，不影響今天的任務）：</p><div class="habs">${L.back.map(onRow).join('')}</div>`:'')
+      +`<p class="note" style="margin-top:10px">整體進度：${prog}</p>`;
+  }
+  else if(L.st==='d') lBody=`<p class="note">爸爸媽媽已經確認了！</p>`;
+  else if(L.st==='p') lBody=`<p class="note">等爸爸媽媽確認。</p><div class="lbtns"><button class="btn ghost" id="langUndo">還沒做完</button></div>`;
+  else lBody=`<p class="note">做完後按下面的按鈕，再請爸爸媽媽確認。</p><div class="lbtns"><button class="btn hot" id="langDone">我做完了</button></div>`;
+  // 爸媽確認區
+  const confirmBox=pend.length?`<div class="pbox"><h3>爸爸媽媽確認（${pend.length} 項）</h3><p class="note">沒做到的請取消勾選，取消的會退回給小朋友。</p>
+    <form id="pinForm"><div class="pchecks">${pend.map(x=>`<label><input type="checkbox" checked data-pk="${x.kind}:${x.id}"> ${esc(x.name)}</label>`).join('')}</div>
+    ${pinOpen?`<div class="pinrow"><input class="field" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="家長密碼 4 位數" autocomplete="off"><button class="btn hot">確認</button><button type="button" class="btn ghost" id="pinX">取消</button></div><p class="note" id="pinMsg"></p>`:`<div class="lbtns"><button type="button" class="btn hot" id="pinGo">我是爸爸媽媽，確認</button></div>`}</form></div>`:'';
+  // 寶箱
+  const chest=t.day.chest?`<div class="chest opened"><span class="cbox">${chestSVG(true)}</span><div><h3>今天的寶箱開出 ${t.day.chest} 金幣</h3><p class="note">明天再來開新的寶箱！</p></div></div>`
+    : t.day.all?`<button class="chest ready" id="openChest"><span class="cbox">${chestSVG(false)}</span><div><h3>3 項都完成了！點我開寶箱</h3><p class="note">每天開出 ${CHEST_MIN}～${CHEST_MAX} 金幣，看看今天運氣如何</p></div></button>`
+    : `<div class="chest"><span class="cbox lockd">${chestSVG(false)}</span><div><h3>完成 3 項就能開寶箱（${doneN} / 3）</h3><p class="note">寶箱每天開出 ${CHEST_MIN}～${CHEST_MAX} 金幣</p></div></div>`;
+  const tiers=TASK_TIERS.map(tt=>{ const it=ITEMS.find(i=>i.id===tt.id), own=S.owned.includes(tt.id);
+    return `<div class="tier ${own?'own':''}">${av(previewWear(it))}<b>連續 ${tt.n} 天</b><small>${it.name}${own?'・已得到':''}</small></div>`; }).join('');
+  p.innerHTML=`<div class="qhead"><h2>${esc(S.name)} 的今日任務</h2><span class="pill">${dateTxt}</span></div>
+  <div class="streakbar"><div class="sn"><b>${streakN}</b><span>連續完成天數</span></div>${weekDots(S)}</div>
+  <p class="sub">${nt?`再連續完成 ${Math.max(1,nt.n-streakN)} 天，就能得到「${ITEMS.find(i=>i.id===nt.id).name}」。`:'連續獎勵全部收集完成，太厲害了！'}每週有 1 張休息卡，漏掉一天會自動用掉，連續紀錄不會斷。</p>
+  <div class="tasks">
+    ${card(t.done.subj,'課','#3E8FD6','今天的課程題目',sBody)}
+    ${card(t.done.habit,'習','#22A06B','生活習慣',hBody)}
+    ${card(t.done.lang,L.plan?'線':'語','#7B5CFF',L.plan?'今天的線上課程':esc(S.tasks.lang),lBody)}
+  </div>
+  ${confirmBox}
+  ${chest}
+  <div class="section-t">連續完成獎勵（商店買不到）</div><div class="tiers">${tiers}</div>`;
+  p.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.go));
+  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
+  p.querySelectorAll('[data-hab]').forEach(b=>b.onclick=()=>{ const day=taskDay(S), id=b.dataset.hab; day.h[id]=day.h[id]==='p'?'':'p'; save(); render(); });
+  p.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{ const o=S.tasks.online, id=b.dataset.on; o[id]=o[id]==='p'?'':'p'; save(); render(); });
+  on('langDone',()=>{ taskDay(S).lang='p'; save(); render(); });
+  on('langUndo',()=>{ taskDay(S).lang=''; save(); render(); });
+  on('pinGo',()=>{ if(!cloudOn()){ toast('要先在「家長設定」連上雲端，才能用家長密碼確認'); return; } pinOpen=true; render(); const i=$('#pinIn'); if(i) i.focus(); });
+  on('pinX',()=>{ pinOpen=false; render(); });
+  on('openChest',openChest);
+  const f=$('#pinForm'); if(f) f.onsubmit=async e=>{ e.preventDefault(); if(!pinOpen) return; const pin=$('#pinIn').value.trim();
+    if(!/^\d{4}$/.test(pin)){ $('#pinMsg').textContent='家長密碼是 4 位數字'; return; }
+    $('#pinMsg').textContent='確認中…'; const ok=await checkParentPin(pin);
+    if(ok!==true){ $('#pinMsg').textContent= ok===null?'連不上雲端，請確認網路後再試':'家長密碼不對'; return; }
+    const day=taskDay(S);
+    f.querySelectorAll('[data-pk]').forEach(c=>{ const [kind,id]=c.dataset.pk.split(':'); const v=c.checked?'d':'';
+      if(kind==='lang') day.lang=v; else if(kind==='on') S.tasks.online[id]=v; else day.h[id]=v; });
+    pinOpen=false; save(); settleTasks(); render(); };
+}
+function chestSVG(open){
+  return `<svg viewBox="0 0 64 56" aria-hidden="true">${open?`<path d="M8 20 L32 6 L56 20" fill="none" stroke="#FFD45C" stroke-width="3" stroke-linecap="round"/>${[[20,10],[44,10],[32,2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#FFD45C"/>`).join('')}`:''}
+  <rect x="6" y="${open?24:18}" width="52" height="${open?28:34}" rx="6" fill="#F2A65A" stroke="#5B4A42" stroke-width="2.5"/>
+  ${open?'<path d="M8 24 L14 12 L50 12 L56 24Z" fill="#F7C07F" stroke="#5B4A42" stroke-width="2.5" stroke-linejoin="round"/>':'<path d="M6 30 L58 30" stroke="#5B4A42" stroke-width="2.5"/>'}
+  <rect x="27" y="${open?30:26}" width="10" height="10" rx="2" fill="#FFD45C" stroke="#5B4A42" stroke-width="2"/></svg>`;
+}
+/* 家長設定：每天要練哪幾科、語言任務的名稱 */
+function taskSettingsHTML(){
+  if(!DB.kids.length) return '';
+  return `<div class="section-t">每日任務設定</div><p class="sub">每天要練哪幾科（每科 ${TASK_QUOTA} 題），照學校課表勾選。「自選一科」＝那天自己挑一科做 ${TASK_QUOTA} 題。最好在小朋友自己的平板上設定，避免被另一台舊資料蓋掉。</p>
+  ${DB.kids.map(k=>`<form class="tset" data-kid="${k.id}"><h4>${esc(k.name)}（${termLabel(k)}）</h4>
+    <table class="ttbl"><tbody>${WD_ORDER.map(wd=>{ const cur=k.tasks.plan[wd]||[];
+      return `<tr><th>週${WD_NAME[wd]}</th><td>${subjectsOf(k).map(s=>`<button type="button" class="choice" data-wd="${wd}" data-s="${s}" aria-pressed="${cur.includes(s)}">${SUBJECTS[s].name}</button>`).join('')}<button type="button" class="choice" data-wd="${wd}" data-s="any" aria-pressed="${cur.includes('any')}">自選一科</button></td></tr>`; }).join('')}</tbody></table>
+    <div class="optrow"><h4>每天要做到的生活習慣（一行一項，最多 8 項）</h4><textarea class="field" name="habits" rows="5">${esc(k.tasks.habits.map(h=>h.name).join('\n'))}</textarea></div>
+    <div class="optrow"><h4>語言學習任務的名稱</h4><input class="field" name="lang" maxlength="20" value="${esc(k.tasks.lang)}"></div>
+    <div class="actions" style="justify-content:flex-start"><button class="btn hot">儲存 ${esc(k.name)} 的設定</button></div></form>`).join('')}
+  <div class="section-t">家長密碼（確認生活習慣、語言學習用）</div>
+  <form id="pinChange" class="tset"><p class="sub">預設是 0000，請一定要改掉，不然小朋友可以自己確認。</p>
+    <div class="pinrow"><input class="field" id="pinOld" type="password" inputmode="numeric" maxlength="4" placeholder="目前的密碼" autocomplete="off"><input class="field" id="pinNew" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數密碼" autocomplete="off"><button class="btn hot">變更密碼</button></div><p class="note" id="pinChMsg"></p></form>`;
+}
+function bindTaskSettings(p){
+  p.querySelectorAll('.tset[data-kid]').forEach(f=>{
+    const k=DB.kids.find(x=>x.id===f.dataset.kid); const draft=JSON.parse(JSON.stringify(k.tasks.plan));
+    f.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{ const wd=b.dataset.wd, s=b.dataset.s; let cur=draft[wd]||[];
+      if(s==='any') cur=cur.includes('any')?[]:['any']; else { cur=cur.filter(x=>x!=='any'); cur=cur.includes(s)?cur.filter(x=>x!==s):cur.concat(s); }
+      draft[wd]=cur; f.querySelectorAll(`[data-wd="${wd}"]`).forEach(x=>x.setAttribute('aria-pressed',cur.includes(x.dataset.s))); });
+    f.onsubmit=e=>{ e.preventDefault(); k.tasks.plan=draft; k.tasks.lang=f.lang.value.trim()||'語言學習 15 分鐘';
+      const names=f.habits.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8);
+      k.tasks.habits=names.map(n=>(k.tasks.habits.find(h=>h.name===n)||{id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n}));
+      k.updated=Date.now(); dirty.add(k.id); saveLocal(); schedulePush(); toast(`已儲存 ${k.name} 的每日任務設定`); };
+  });
+  const pc=p.querySelector('#pinChange'); if(pc) pc.onsubmit=async e=>{ e.preventDefault(); const o=$('#pinOld').value.trim(), n=$('#pinNew').value.trim(), m=$('#pinChMsg');
+    if(!/^\d{4}$/.test(o)||!/^\d{4}$/.test(n)){ m.textContent='兩個密碼都要是 4 位數字'; return; }
+    if(!cloudOn()){ m.textContent='要先連上雲端'; return; }
+    m.textContent='變更中…';
+    try{ const r=await fetch(CFG.url,{method:'POST',body:JSON.stringify({key:CFG.key,action:'habitOp',op:{type:'setPin',pin:o,newPin:n,today:today()}})}); const j=await r.json();
+      m.textContent=j.ok?'家長密碼已經變更':(j.error||'沒有變更成功'); if(j.ok){ $('#pinOld').value=''; $('#pinNew').value=''; } }
+    catch(_){ m.textContent='連不上雲端，請確認網路後再試'; } };
 }
 
 /* ================= 開始 ================= */
@@ -2054,15 +2368,7 @@ boot();
 </script>
 
 
-<!-- 生活習慣貼紙本入口（habits.html 放在同一個資料夾） -->
-<style>body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}</style>
-<a href="habits.html" id="habitsEntry" aria-label="打開生活習慣貼紙本"
-   style="position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;
-          display:flex;align-items:center;gap:8px;padding:10px 18px 10px 10px;border-radius:999px;text-decoration:none;
-          background:#FF4F96;color:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 0 #C92C6E,0 10px 24px -10px rgba(43,35,80,.5)">
-  <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><circle cx="24" cy="24" r="19.5" fill="#FFF1B8"/><polygon points="24.0,11.5 27.3,20.0 36.4,20.5 29.3,26.2 31.6,35.0 24.0,30.1 16.4,35.0 18.7,26.2 11.6,20.5 20.7,20.0" fill="#FFC22E" stroke="#E29A00" stroke-width="1.6" stroke-linejoin="round"/></svg>
-  生活習慣貼紙
-</a>
+
 
 </body>
 </html>
